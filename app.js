@@ -73,23 +73,97 @@ const Jogos = sequelize.define('Jogos',{
     },
 });
 
+const Clientes = sequelize.define('Clientes', {
+  id: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  nome: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  email: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  telefone: {
+    type: DataTypes.STRING,
+    allowNull: false
+  }
+})
 
-const jogos = [
-  { id: 1, nome: 'The Legend of Zelda: Breath of the Wild', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
-  { id: 2, nome: 'Super Mario Odyssey', genero: 'Plataforma', classificacao: 'Livre', anoLancamento: 2017 },
-  { id: 3, nome: 'Red Dead Redemption 2', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
-];
+const Emprestimos = sequelize.define('Emprestimos', {
+  id: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  nome: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  email: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  telefone: {
+    type: DataTypes.STRING,
+    allowNull: false
+  }
+});
 
-const clientes = [
-  { id: 1, nome: 'João', email: 'joao@email.com', telefone: '123456789' },
-  { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '123456789' },
-  { id: 3, nome: 'Pedro', email: 'pedro@email.com', telefone: '123456789' }
-];
+// =================
+// 4. Definir Relacionamentos entre Tabelas
+// =================
+
+// Um Cliente pode realizar varios Emprestimo
+// hasMany tem muito/ pode muitos
+Clientes.hasMany(Emprestimos, {
+  // nome da chave extrangeira 
+  foreignKey: 'id_cliente',
+  as: 'emprestimos'
+});
+
+// Um Emprestimo PERTENCE A(belongsTo) a um Cliente
+Emprestimos.belongsTo(Clientes, {
+  foreignKey: 'id_cliente',
+  as: 'cliente'
+})
+
+// Um Jogo pode estar em vários Emprestimos
+Jogos.hasMany(Emprestimos,{
+  foreignKey: 'id_jogo',
+  as: 'emprestimo'
+});
+
+// Um Emprestimo PERTENCE A(belongsTo) um Jogo
+Emprestimos.belongsTo(Jogos, {
+   foreignKey: 'id_jogo',
+   as: 'jogo'
+});
+
+// Um Cliente PERTENCE A um Jogo
+// Quem pertece é quem tem a chave extrangeira
 
 const emprestimos = [
   { id: 1, id_jogo: 2, id_cliente: 1, data_emprestimo: '2023-01-01', data_devolucao: '2023-01-15' },
   { id: 2, id_jogo: 2, id_cliente: 2, data_emprestimo: '2023-02-01', data_devolucao: '2023-02-15' },
   { id: 3, id_jogo: 3, id_cliente: 3, data_emprestimo: '2023-03-01', data_devolucao: '2023-03-15' }
+];
+
+const clientes = [
+  { id: 1, id_jogo: 2 nome: 'João', email: 'joao@email.com', telefone: '123456789' },
+  { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '123456789' },
+  { id: 3, nome: 'Pedro', email: 'pedro@email.com', telefone: '123456789' }
+];
+
+const jogos = [
+  { id: 1, nome: 'The Legend of Zelda: Breath of the Wild', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
+  { id: 2, nome: 'Super Mario Odyssey', genero: 'Plataforma', classificacao: 'Livre', anoLancamento: 2017 },
+  { id: 3, nome: 'Red Dead Redemption 2', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
 ];
 
 app.get('/jogos', (req, res) => {
