@@ -1,4 +1,5 @@
 const express = require('express');
+const { Sequelize, DataTypes } = require('sequelize');
 const app = express();
 const port = 3000;
 
@@ -26,6 +27,52 @@ app.listen(port, () => {
 //insert into jogos (id, nome, genero, classificacao, anoLancamento) values (1, 'The Legend of Zelda: Breath of the Wild', 'Ação/Aventura', 'Livre', 2017); // inserindo dados na tabela
 //select * from jogos // buscando todos os dados da tabela
 
+// ==================
+// 2. CONEXÃO COM O BANCO DE DADOS
+// ==================
+
+// Sequelize forma facilitada de consultar banco de dados pelo código.
+// ORM (Object Relational Mapping) mapeamento objeto relacional
+// Sequelize é um gerenciador de banco de dados que permite a comunicação entre o código e o banco de dados, sem precisar escrever SQL diretamente. Ele traduz as operações do código em comandos SQL para o banco de dados.
+
+const sequelize = new Sequelize({
+    dialect: 'sqlite',
+    storage: './database.sqlite'
+});
+
+// ==================
+// 3. DEFINIÇÃO DOS MODELOS (ENTIDADES)
+// ==================
+
+// Tabela de jogos
+const Jogos = sequelize.define('Jogos',{
+    // colunas
+    id: {
+      //tipo de dado (string, number ou boolean)
+      type: DataTypes.INTEGER,
+      // nao permitir ser nulo
+      allowNull: false,
+      // definindo chave primaria
+      primaryKey: true
+    },
+    nome: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    genero: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    classificacao: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    anoLancamento: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    },
+});
+
 
 const jogos = [
   { id: 1, nome: 'The Legend of Zelda: Breath of the Wild', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
@@ -41,15 +88,9 @@ const clientes = [
 
 const emprestimos = [
   { id: 1, id_jogo: 2, id_cliente: 1, data_emprestimo: '2023-01-01', data_devolucao: '2023-01-15' },
-  //{ id: 2, id_jogo: 2, id_cliente: 2, data_emprestimo: '2023-02-01', data_devolucao: '2023-02-15' },
+  { id: 2, id_jogo: 2, id_cliente: 2, data_emprestimo: '2023-02-01', data_devolucao: '2023-02-15' },
   { id: 3, id_jogo: 3, id_cliente: 3, data_emprestimo: '2023-03-01', data_devolucao: '2023-03-15' }
 ];
-
-const tudo = [
-  { id: 1, id_jogo: 1, id_cliente: 1, data_emprestimo: '2023-01-01', data_devolucao: '2023-01-15' },
-  { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '123456789' },
-  { id: 3, nome: 'Red Dead Redemption 2', genero: 'Ação/Aventura', classificacao: 'Livre', anoLancamento: 2017 },
-]
 
 app.get('/jogos', (req, res) => {
   res.json(jogos);
@@ -64,7 +105,7 @@ app.get('/emprestimos', (req, res) => {
 }); 
 
 // o que esse endpoint faz?
-// A biblioteca deseja consultar quais jogos foram emprestados,
+// A biblioteca deseja consultar quais jogos foram emprestados
 app.get('/jogos-emprestados', (req, res) => { 
     // .map olhe todos os objetos do array de emprestimos
     // .find procura uma informação dentro de um array, no caso o id do jogo
