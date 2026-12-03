@@ -155,7 +155,7 @@ const emprestimos = [
 ];
 
 const clientes = [
-  { id: 1, id_jogo: 2 nome: 'João', email: 'joao@email.com', telefone: '123456789' },
+  { id: 1, id_jogo: 2, nome: 'João', email: 'joao@email.com', telefone: '123456789' },
   { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '123456789' },
   { id: 3, nome: 'Pedro', email: 'pedro@email.com', telefone: '123456789' }
 ];
